@@ -1,0 +1,4 @@
+# Variant (b): sparse terminal reward. +1 landed on pad, -1 crash, 0 timeout / off-pad rest.
+base: baseline.yaml
+run_name: sparse
+reward: sparse

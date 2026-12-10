@@ -1,0 +1,16 @@
+# CI smoke run: exercises the full training path (wrappers, PPO update, eval callback,
+# saving) in ~2,000 steps. Smaller rollouts so 2,000 steps still means 2 PPO updates:
+# 2 envs x 512 steps = 1,024 steps per update. Results are meaningless by design.
+base: baseline.yaml
+run_name: smoke
+reward: settle          # the most complex wrapper path
+total_timesteps: 2000
+n_envs: 2
+output_dir: smoke_runs
+
+ppo:
+  n_steps: 512
+
+eval:
+  freq: 1000
+  n_episodes: 2

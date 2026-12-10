@@ -1,0 +1,7 @@
+* text=auto
+Makefile text eol=lf
+*.yml text eol=lf
+*.yaml text eol=lf
+*.zip binary
+*.gif binary
+*.png binary

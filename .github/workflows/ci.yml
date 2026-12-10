@@ -1,0 +1,35 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      # CPU-only torch wheel: same version as pinned, without ~2 GB of CUDA libraries.
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install "torch==2.15.0" --index-url https://download.pytorch.org/whl/cpu
+          pip install -e ".[dev]"
+
+      - name: Unit tests
+        run: pytest -q
+
+      - name: Smoke training run (~2,000 steps) + smoke eval
+        run: |
+          rlrd train --config configs/smoke.yaml --seeds 0
+          rlrd eval --runs-dir smoke_runs --n-episodes 2 --out-dir smoke_results
+          test -f smoke_runs/smoke/seed_0/model.zip
+          test -f smoke_runs/smoke/seed_0/eval_curve.csv
+          test -f smoke_results/summary.csv

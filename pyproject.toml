@@ -1,0 +1,32 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "rlrd"
+version = "0.1.0"
+description = "Controlled experiment: reward design for PPO on LunarLander-v3"
+requires-python = ">=3.10,<3.13"
+# Direct dependencies pinned exactly. Full transitive lock: requirements-lock.txt
+dependencies = [
+    "gymnasium[box2d]==1.4.0",
+    "stable-baselines3==2.9.2",
+    "torch==2.15.0",
+    "tensorboard==2.22.0",
+    "PyYAML==6.0.4",
+    "numpy==2.5.5",
+    "matplotlib==3.11.2",
+    "pillow==13.0.0",
+]
+
+[project.optional-dependencies]
+dev = ["pytest==9.2.0"]
+
+[project.scripts]
+rlrd = "rlrd.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

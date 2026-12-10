@@ -1,0 +1,9 @@
+# Variant (c): default reward + per-step "settle" bonus / on-ground engine penalty.
+# Deliberately not potential-based. Predicted exploit written in docs/predictions.md BEFORE training.
+base: baseline.yaml
+run_name: settle
+reward: settle
+reward_kwargs:
+  bonus: 0.3            # per step with both legs down and speed < threshold
+  engine_penalty: 0.3   # per step firing any engine with both legs down
+  speed_threshold: 0.05 # observation units (~0.25 m/s)

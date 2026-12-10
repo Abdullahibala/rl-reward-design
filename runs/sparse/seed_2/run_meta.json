@@ -1,0 +1,11 @@
+{
+  "versions": {
+    "python": "3.12.10",
+    "torch": "2.15.0+cpu",
+    "stable_baselines3": "2.9.2",
+    "gymnasium": "1.4.0"
+  },
+  "wall_clock_s": 501.5,
+  "timesteps_trained": 1015808,
+  "fps": 2026
+}
