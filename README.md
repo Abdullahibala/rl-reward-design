@@ -227,7 +227,7 @@ broke results down per seed.
 Requires Python 3.10-3.12. Results were produced with Python 3.12.10 on Windows 11 (CPU).
 
 ```bash
-git clone <this repo> && cd rl-reward-design
+git clone https://github.com/Abdullahibala/rl-reward-design.git && cd rl-reward-design
 python -m venv .venv
 # Windows: .venv\Scripts\activate      Linux/macOS: source .venv/bin/activate
 pip install -e ".[dev]"            # exact versions: requirements-lock.txt
